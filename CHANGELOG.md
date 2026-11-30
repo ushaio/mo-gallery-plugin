@@ -17,6 +17,18 @@
 
 ### feat
 
+1. `faces v0.2.0`：新增本地猫狗个体识别，使用 RF-DETR Nano 检测与 pet-recognition-base 的 512 维特征；通过独立的动物模型声明和二进制分析接口供桌面端按需启用，模型由宿主下载校验，保留原有人脸识别流程。预处理沿用插件的 RGB8 张量路径，现有依赖没有动物模型所需的裁切缩放，新增受测试覆盖的数值处理；未增加运行时依赖或文件权限。
+
+1. 11 个官方插件源码的 `manifest.json` 新增 `"icon": "assets/logo-white.png"`：图标改为随插件包发布，由 Desktop 宿主按当前安装版本目录解析并通过 `/__plugin-icon/<pluginId>` 提供；不再需要把 PNG 复制进客户端仓库。新增插件时按 `plugins/PLUGIN-LOGO-SPEC.md` 出图即可，旧包未声明 `icon` 时宿主仍会回退查找 `assets/logo-white.png`。
+
+1. `psd-preview` v0.1.2（开发中）：新增 Photoshop PSD/PSB 只读查看插件源码，走 `file-preview@1`、空权限、自带查看界面；显示合并后的合成图（最长边 1600 px 的 JPEG）、可折叠图层树与按需图层缩略图，支持缩放/平移、适应窗口、方向键切换文件和双语界面。文档信息、图层树与图层缩略图收进右侧悬浮面板，不再占画布宽度，可用画布右上角“信息”按钮、面板关闭按钮或快捷键 `I` 显示/隐藏。超过约 64 MiB 的文件不再直接拒绝：按文件头与分段长度跳过图层段，只用颜色模式、图像资源和合并图像数据重建“仅合成图”文档，图层总数照常显示并明确提示列表已省略。不编辑图层、不导出、不写原文件，也拿不到文件路径；没有合并预览的 PSD、非 RGB/灰度/索引/CMYK 色彩模式与超限文档显式报错。源码、构建与 14 条测试（含大文件合成与进程内 JSON-RPC 端到端）已落地，签名发布前不加入市场索引。
+
+1. 2026-11-30 市场索引整体重发：10 个官方插件换成新的签名包并全部上架——`s3-compatible v0.2.0`、`github v0.1.1`、`webdav v0.1.1`、`hasselblad-3fr v0.1.1`、`faces v0.2.0`、`tencent-cos v0.1.0-beta.2`、`aliyun-oss v0.1.0-beta.2`、`csv-preview v0.1.0`、`text-preview v0.1.0`、`image-similarity v0.8.3`。所有条目的 `minDesktopVersion` 统一提升到 `0.9.11`：更低版本的桌面端仍能在市场里看到条目，但安装会被拒绝并提示升级。
+
+1. `csv-preview v0.1.0`：新增独立 CSV / TSV 只读表格查看插件，Papa Parse 保留原始字段，提供编码 / 分隔符选择、表头开关、搜索、列排序与「恢复原顺序」、分页和单元格精确复制；搜索是 Ctrl/⌘+F 呼出的悬浮查找框（匹配计数、上一个 / 下一个，Enter / Shift+Enter 同效），编码、分隔符、表头、换行、重载、记录 / 列统计与分页全部收在底部状态栏一行，顶部不再占行；焦点在宿主外壳时由宿主转发查找命令，Esc 关闭并清空查询。所有行为位于插件内、复用现有宿主接口，未发布市场。
+
+1. `text-preview v0.1.0`：新增只读文本 / Markdown 查看插件源码，自带完整查看界面；编码、换行、阅读 / 源码、复制全文、重载与控制状态与 csv 一样收在内容下方状态栏；常驻查找行同样改为 Ctrl/⌘+F 悬浮查找框（匹配计数、上一个 / 下一个），Esc 关闭并清除高亮；两个插件的输入框都隐藏自带清除叉，只保留右侧关闭按钮。`file-preview@1` + 空权限、严格编码解析与大小限制（输入 1 MiB、解码输出 512 KiB）不变，签名发布后收录市场。
+
 1. 市场索引新增可选的 `permissions` 与 `sqlite` 能力声明（`CAPABILITIES.md` + `schema/index.schema.json` + `scripts/validate-index.mjs` + `README.md` + `CONTRIBUTING.md`）：插件可以在索引里公开它**进程**需要的能力，当前登记五条——`network:configured-endpoint`、`sqlite:data:read`、`sqlite:data:read-write`、`sqlite:library:read`、`addons:onnx`，取值必须逐字命中登记表且与包内 `manifest.json` 一致（权威是包内那份；未登记的能力会被宿主拒绝安装，所以枚举写死在 schema 里）。需要 SQLite 的插件用插件私有数据目录（`<配置目录>/storage-plugins/<插件 id>/data/`），并在可选的 `sqlite` 块里声明 `databases`（会创建的库文件名，≤8 个，扩展名限 `.sqlite` / `.db` / `.sqlite3`）与 `quotaBytes`（1 MiB – 1 GiB）。`npm run check` 现在会拒绝：未登记的能力 id、重复项、空数组（不需要能力就省略字段）、没有 `faces@1` 贡献却声明 `addons:onnx`、以及没有任何 `sqlite:` 能力却写 `sqlite` 块的情况。
 1. 市场索引新增可选的 `category` 字段，分栏词表改由仓库根目录的 `categories.json` 驱动（`categories.json` + `schema/categories.schema.json` + `schema/index.schema.json` + `scripts/validate-index.mjs` + `CONTRIBUTING.md`）：客户端把 `categories.json` 直接当**分类 API** 拉取——栏名取 `name` 里当前界面语言的键、顺序就是数组顺序，所以**加一栏只要在 GitHub 上改这一份文件，不用发客户端版本**。`plugins[].category` 收字符串与字符串数组，写数组表示一个插件同时挂在多栏下（每一栏里各列一次）；词表本次扩到 10 栏，新增「图片编辑」`image-editing`、「格式扩展」`format`、「AI 工具」`ai`、「生产效率」`productivity`，并把 `image-preview` / `library` / `storage` 的能力域兜底映射从客户端搬进 `categories.json` 的 `domains`（插件没写分类时按它反推分栏）。`npm run check` 现在同时校验两份文件：引用未声明的分类、同一插件里重复的分类、被两栏同时认领的能力域都会失败；现有三个插件（`s3-compatible`、`github`、`webdav`）标为 `storage`，`hasselblad-3fr` 标为 `image` + `format`。
 1. `s3-compatible` v0.2.0：新增插件自带的 web 配置界面（`ui@1`，`ui/index.html` + `src/ui.ts`）。相比按 `configSchema` 生成的表单，界面能表达服务商预设（R2 / AWS / 其他 S3）、按条件显示的字段（`publicUrl` 只在 `urlMode=public` 时出现、签名有效期只在 `signed` 时出现），以及真正走插件进程的「测试连接」；版式与宿主自己的存储源表单对齐——字段区在 ≥640px 时两列、窗口收窄到最小宽度时回落单列，输入框统一 32px 高，端点与名称这类长字段横跨整行。界面在无 same-origin、CSP 封禁全部网络的沙箱 iframe 里运行，只能读写当前这一个数据源的配置；凭据只写不读，空凭据输入会被宿主丢弃，因此保存表单不会误清已存的密钥。
@@ -42,6 +54,8 @@
 1. `embedding`：编码器的**权重精度档位**改由用户选择（`q4` / `quantized`（int8）/ `fp32`），不再写死 `q4`。`src/models.mjs` 把原来那张只登记体积的 `VARIANT_SIZES` 换成 `MODEL_VARIANTS` + 19 行 `RAW_FILES` 文件表：每行的体积与 sha256 都取自上游 LFS 元数据（`q4` 那六条与旧硬编码逐字节一致，等于顺手复核了一遍旧常量），再由文件表派生 `MODEL_FILES`（`id` 沿用 `embeddinggemma2-<kind>-<variant>[-data]`，tokenizer 仍是 `embeddinggemma2-tokenizer`）、`VARIANT_SIZES` 与 `variantCatalog()`（给设置页的 label / 一句代价说明 / 激活精度 / 体积 / 文件数；体积只算文本塔 + 视觉塔 + 分词器，音频那份不计入 —— 宿主默认不编音频，算进去只会让人以为切档要多下两三百 MB）。上游其实还有 `fp16` 与 `q4f16`，按设计文档 §1「禁止 fp16 激活」有意不收录（模型卡写明 fp16 会返回 NaN 或静默劣化且不报错），所以对外是「三档可选」而不是「照抄上游五档」。三档合计体积 315,807,148 / 541,781,770 / 1,787,909,600 字节，`q4` 那条与设计文档的「默认 ≈315.8MB」对得上。协议面新增 `embedding.getModelVariants`（回 `{default, variants}`，让宿主能优雅降级），并把 `params.variant` 贯穿到 `getModelSpecs` / `health` / 文本 / 图像四条路径：非法档位回 `BAD_REQUEST` 而**不是**静默退回默认档（静默降级会让用户以为切到了 fp32、实际还在跑 q4）；`health` 也按当前档而不是默认档报文件状态，否则界面会显示「q4 就绪」而实际根本起不来；换档时先 `dispose()` 掉旧引擎再按新档重建 —— q4→fp32 是 6 倍权重，不释放就是两份同时驻留内存。档位过滤落在 `spec.variant === variant`（tokenizer 恒通过），`modelSpecs({variant:'q8'})` 仍然按原样抛 `unknown variant`。测试仍为 39 条全通过（`node --test`，零依赖）。
 
 ### fix
+
+1. `psd-preview`：修复打开 PSD 后点击资源库其他区域又回到「正在解析 PSD…」的问题。宿主原先每次父组件重渲染都会新建 `shell` 对象并触发一次 `init`，插件把新 context 当成新文件重新解析；宿主侧改为只依赖真正会变的布尔量与文件字段，插件侧再把解析依赖收敛为「文件身份 + 手动重试」，主题切换或外壳按钮状态变化不再重读 PSD。
 
 1. **移除 `embedding`（语义检索）插件**：这个插件连同 `plugins/embedding/` 全部源码已经迁进桌面端本体（`emulsion-desktop-v3/runtime/inference/lib/embedding-*.mjs`，作为随包的内置 worker 由宿主直接起进程），所以市场索引里不再有它、本仓库也不再维护它——语义检索从此不需要安装任何插件，也就没有「装不上 / 忘了启用」这一层。随之收回的还有它占用的域契约：`addons:onnx` 的域白名单回到只有 `faces`（`scripts/validate-index.mjs` 的 `ONNX_ADDON_DOMAINS` + `CAPABILITIES.md` + `CONTRIBUTING.md`），宿主侧 `storage_plugins/capabilities.go` 同批把 `embeddingDomain` 与 `validateEmbeddingContribution` 一起删掉，两处仍须成对改动。已装过旧插件的用户不会残留坏状态：桌面端开库时会按自己的内置编码器重写一份向量空间，旧插件进程也不再被拉起。
 2. `s3-compatible`：流式传输改为按需计算校验和（`requestChecksumCalculation=WHEN_REQUIRED`），修复部分 S3 兼容存储的流式上传失败（`5960537`）
