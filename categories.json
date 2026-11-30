@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-08T00:49:54Z",
+  "updatedAt": "2026-11-25T12:00:00Z",
   "categories": [
     {
       "id": "storage",
@@ -18,7 +18,8 @@
     },
     {
       "id": "format",
-      "name": { "zh": "格式扩展", "en": "Format support" }
+      "name": { "zh": "格式扩展", "en": "Format support" },
+      "domains": ["file-preview"]
     },
     {
       "id": "ai",

@@ -98,3 +98,15 @@
 2. 本仓库：本文档的表格 + 界面文案 + `schema/index.schema.json` + `scripts/validate-index.mjs`。
 
 旧客户端遇到未知能力会直接拒绝安装，所以使用新能力的插件必须在索引的 `description` 里写明所需的 Desktop 版本；`coreApiVersion` 目前固定为 `1`，它表达的是 manifest 结构版本，不是能力集合版本。
+
+## 文件预览贡献域
+
+`file-preview@1` 只接受 `capabilities: ["preview"]`，Node 运行时，包内 `permissions: []`（索引省略 permissions）。不新增权限 ID，不授予原文件路径、库数据库、写入或凭据。宿主只注入当前文件的临时只读 transfer handle。
+
+RPC：`file-preview.getFormats` 返回 `{formats: [{extensions}]}`；`file-preview.invoke` 接受 `{input:{id,size}, extension, method, params}` 并返回插件自定义 JSON。插件必须声明包内 HTML `ui.entry`，文件查看器不声明 `ui.config`，不获得存储配置桥接。完整查看界面由插件实现，宿主只保留文件外壳、沙箱页面、主题/语言与当前文件调用、复制、提示和关闭能力。宿主校验源文件/插件版本、启用状态、调用预算；请求 64 KiB、结果 3 MiB、累计读取 64 MiB / 1024 次、单次读取 256 KiB、任务 30 秒。文本插件自行限制 1 MiB 输入和 512 KiB 解码输出。普通文件不注册为图片格式。
+
+官方 `plugins/text-preview` 源码已实现该协议；市场收录仍须先签名发布不可变资产。`categories.json` 将此域映射到「格式扩展」。
+
+官方 `plugins/csv-preview` 复用同一文件查看能力，无新增权限或宿主字段；以 `table` 方法返回插件自定义表格分页，CSV/TSV 的解析、搜索、排序和交互由插件拥有。
+
+官方 `plugins/psd-preview` 同样复用 `file-preview@1`，无新增权限或宿主字段；`document` 返回合并图像生成的合成图与图层树，`layer` 按索引路径返回按需解码的图层缩略图，PSD/PSB 的解码与编码都在插件进程内完成。

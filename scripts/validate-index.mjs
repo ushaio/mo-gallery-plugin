@@ -95,6 +95,9 @@ function validateContribution(contribution, path) {
   exactKeys(contribution, new Set(['domain', 'apiVersion', 'capabilities']), path)
   nonEmptyString(contribution.domain, `${path}.domain`)
   nonEmptyString(contribution.apiVersion, `${path}.apiVersion`)
+  if (contribution.domain === 'file-preview' && (contribution.apiVersion !== '1' || contribution.capabilities?.length !== 1 || contribution.capabilities[0] !== 'preview')) {
+    fail(`${path}: file-preview@1 requires exactly the preview capability`)
+  }
   if (contribution.capabilities !== undefined) {
     if (!Array.isArray(contribution.capabilities)) fail(`${path}.capabilities must be an array`)
     const seen = new Set()
@@ -271,6 +274,9 @@ function validatePlugin(plugin, index, ids, categoryIds) {
   }
   // 先校验 contributions，再校验 permissions：addons:onnx 的合法性取决于是否贡献了 faces 域。
   validatePermissions(plugin, path)
+  if (plugin.contributions?.some(item => item.domain === 'file-preview') && plugin.permissions?.length) {
+    fail(`${path}: file-preview@1 requires empty permissions`)
+  }
   validateSqliteScope(plugin, path)
   if (!plugin.platforms || typeof plugin.platforms !== 'object' || Array.isArray(plugin.platforms)) fail(`${path}.platforms must be an object`)
   for (const [platform, artifact] of Object.entries(plugin.platforms)) {

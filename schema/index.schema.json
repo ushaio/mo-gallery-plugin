@@ -36,6 +36,13 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["domain", "apiVersion"],
+      "allOf": [{
+        "if": { "properties": { "domain": { "const": "file-preview" } } },
+        "then": {
+          "required": ["capabilities"],
+          "properties": { "apiVersion": { "const": "1" }, "capabilities": { "const": ["preview"] } }
+        }
+      }],
       "properties": {
         "domain": { "type": "string", "minLength": 1 },
         "apiVersion": { "type": "string", "minLength": 1 },
@@ -99,6 +106,13 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "name", "version", "coreApiVersion", "platforms"],
+      "allOf": [{
+        "if": {
+          "required": ["contributions"],
+          "properties": { "contributions": { "contains": { "required": ["domain"], "properties": { "domain": { "const": "file-preview" } } } } }
+        },
+        "then": { "not": { "required": ["permissions"] } }
+      }],
       "properties": {
         "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
         "name": {
