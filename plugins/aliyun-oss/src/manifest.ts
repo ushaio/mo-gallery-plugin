@@ -2,7 +2,7 @@ import type { PluginManifest } from '@mo-gallery/plugin-sdk'
 
 export const manifest: PluginManifest = {
   id: 'aliyun-oss',
-  version: '0.1.0-beta.1',
+  version: '0.1.0-beta.2',
   coreApiVersion: '1',
   apiVersion: '1',
   type: 'node',

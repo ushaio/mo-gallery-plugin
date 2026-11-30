@@ -1,6 +1,6 @@
 {
   "name": "@mo-gallery/desktop-plugin-tencent-cos",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "private": true,
   "description": "Tencent Cloud Object Storage (COS) Desktop storage plugin.",
   "type": "module",

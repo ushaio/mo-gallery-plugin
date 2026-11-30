@@ -2,7 +2,7 @@ import type { PluginManifest } from '@mo-gallery/plugin-sdk'
 
 export const manifest: PluginManifest = {
   id: 'webdav',
-  version: '0.1.0',
+  version: '0.1.1',
   coreApiVersion: '1',
   apiVersion: '1',
   type: 'node',

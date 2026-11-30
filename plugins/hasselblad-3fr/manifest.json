@@ -1,6 +1,6 @@
 {
   "id": "hasselblad-3fr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "coreApiVersion": "1",
   "name": "Hasselblad 3FR embedded preview",
   "description": "Extracts contiguous embedded JPEG previews; not a RAW developer.",

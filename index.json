@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-24T04:17:05.753Z",
+  "updatedAt": "2026-11-30T09:22:59.053Z",
   "plugins": [
     {
       "id": "s3-compatible",
@@ -13,9 +13,9 @@
         "en": "Connect to S3-compatible object storage such as Cloudflare R2, MinIO and Alibaba Cloud OSS, whether self-hosted or managed."
       },
       "author": "MO Gallery",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "coreApiVersion": "1",
-      "minDesktopVersion": "0.8.6",
+      "minDesktopVersion": "0.9.11",
       "category": "storage",
       "contributions": [
         {
@@ -34,35 +34,45 @@
             "checksum",
             "idempotency"
           ]
+        },
+        {
+          "domain": "ui",
+          "apiVersion": "1",
+          "capabilities": [
+            "ui.config"
+          ]
         }
+      ],
+      "permissions": [
+        "network:configured-endpoint"
       ],
       "homepage": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/s3",
       "repository": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/s3",
       "platforms": {
         "windows-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/s3-compatible-v0.1.2/s3-compatible-0.1.2.zip",
-          "sha256": "10b3b21cc50826a66705bc0707beef47a08df49bac17c7cb99c868ed2878e6f8",
-          "size": 255597
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/s3-compatible-v0.2.0/s3-compatible-0.2.0.zip",
+          "sha256": "89fef4e7e4c8d241532bc0c124edf5a63421381f938104df018eb3c0c985c53f",
+          "size": 277027
         },
         "darwin-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/s3-compatible-v0.1.2/s3-compatible-0.1.2.zip",
-          "sha256": "10b3b21cc50826a66705bc0707beef47a08df49bac17c7cb99c868ed2878e6f8",
-          "size": 255597
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/s3-compatible-v0.2.0/s3-compatible-0.2.0.zip",
+          "sha256": "89fef4e7e4c8d241532bc0c124edf5a63421381f938104df018eb3c0c985c53f",
+          "size": 277027
         },
         "darwin-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/s3-compatible-v0.1.2/s3-compatible-0.1.2.zip",
-          "sha256": "10b3b21cc50826a66705bc0707beef47a08df49bac17c7cb99c868ed2878e6f8",
-          "size": 255597
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/s3-compatible-v0.2.0/s3-compatible-0.2.0.zip",
+          "sha256": "89fef4e7e4c8d241532bc0c124edf5a63421381f938104df018eb3c0c985c53f",
+          "size": 277027
         },
         "linux-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/s3-compatible-v0.1.2/s3-compatible-0.1.2.zip",
-          "sha256": "10b3b21cc50826a66705bc0707beef47a08df49bac17c7cb99c868ed2878e6f8",
-          "size": 255597
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/s3-compatible-v0.2.0/s3-compatible-0.2.0.zip",
+          "sha256": "89fef4e7e4c8d241532bc0c124edf5a63421381f938104df018eb3c0c985c53f",
+          "size": 277027
         },
         "linux-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/s3-compatible-v0.1.2/s3-compatible-0.1.2.zip",
-          "sha256": "10b3b21cc50826a66705bc0707beef47a08df49bac17c7cb99c868ed2878e6f8",
-          "size": 255597
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/s3-compatible-v0.2.0/s3-compatible-0.2.0.zip",
+          "sha256": "89fef4e7e4c8d241532bc0c124edf5a63421381f938104df018eb3c0c985c53f",
+          "size": 277027
         }
       }
     },
@@ -77,9 +87,9 @@
         "en": "Upload photos to a GitHub repository (Contents API). Supports GitHub.com and GitHub Enterprise."
       },
       "author": "MO Gallery",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "coreApiVersion": "1",
-      "minDesktopVersion": "0.8.6",
+      "minDesktopVersion": "0.9.11",
       "category": "storage",
       "contributions": [
         {
@@ -100,33 +110,36 @@
           ]
         }
       ],
+      "permissions": [
+        "network:configured-endpoint"
+      ],
       "homepage": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/github",
       "repository": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/github",
       "platforms": {
         "windows-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/github-v0.1.0/github-0.1.0.zip",
-          "sha256": "da86690e52f0fa53bc63ea43942d276a3440d50a3014bc007bdeb9ce5bd760fc",
-          "size": 11561
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/github-v0.1.1/github-0.1.1.zip",
+          "sha256": "4337bd1a77165f446904c79d8a9e39cb90530645f008d21c92fef961d4137f49",
+          "size": 12251
         },
         "darwin-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/github-v0.1.0/github-0.1.0.zip",
-          "sha256": "da86690e52f0fa53bc63ea43942d276a3440d50a3014bc007bdeb9ce5bd760fc",
-          "size": 11561
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/github-v0.1.1/github-0.1.1.zip",
+          "sha256": "4337bd1a77165f446904c79d8a9e39cb90530645f008d21c92fef961d4137f49",
+          "size": 12251
         },
         "darwin-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/github-v0.1.0/github-0.1.0.zip",
-          "sha256": "da86690e52f0fa53bc63ea43942d276a3440d50a3014bc007bdeb9ce5bd760fc",
-          "size": 11561
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/github-v0.1.1/github-0.1.1.zip",
+          "sha256": "4337bd1a77165f446904c79d8a9e39cb90530645f008d21c92fef961d4137f49",
+          "size": 12251
         },
         "linux-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/github-v0.1.0/github-0.1.0.zip",
-          "sha256": "da86690e52f0fa53bc63ea43942d276a3440d50a3014bc007bdeb9ce5bd760fc",
-          "size": 11561
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/github-v0.1.1/github-0.1.1.zip",
+          "sha256": "4337bd1a77165f446904c79d8a9e39cb90530645f008d21c92fef961d4137f49",
+          "size": 12251
         },
         "linux-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/github-v0.1.0/github-0.1.0.zip",
-          "sha256": "da86690e52f0fa53bc63ea43942d276a3440d50a3014bc007bdeb9ce5bd760fc",
-          "size": 11561
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/github-v0.1.1/github-0.1.1.zip",
+          "sha256": "4337bd1a77165f446904c79d8a9e39cb90530645f008d21c92fef961d4137f49",
+          "size": 12251
         }
       }
     },
@@ -141,17 +154,17 @@
         "en": "Use an existing cloud drive folder as a remote library over WebDAV: Nextcloud, Nutstore, Synology, Alist and more."
       },
       "author": "MO Gallery",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "coreApiVersion": "1",
-      "minDesktopVersion": "0.8.6",
+      "minDesktopVersion": "0.9.11",
       "category": "storage",
       "contributions": [
         {
           "domain": "storage",
           "apiVersion": "1",
           "capabilities": [
-            "source.validate",
             "plugin.health",
+            "source.validate",
             "object.put",
             "object.get",
             "object.stat",
@@ -164,33 +177,36 @@
           ]
         }
       ],
+      "permissions": [
+        "network:configured-endpoint"
+      ],
       "homepage": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/webdav",
       "repository": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/webdav",
       "platforms": {
         "windows-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/webdav-v0.1.0/webdav-0.1.0.zip",
-          "sha256": "33baf5700b57a74562ccea3da0c15f710fabbc4c8edce89adcb3041d7b15ff4f",
-          "size": 12369
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/webdav-v0.1.1/webdav-0.1.1.zip",
+          "sha256": "145ac3af995bac11bd10f21b05028dea119149157009268c40f69c8ce848d670",
+          "size": 13074
         },
         "darwin-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/webdav-v0.1.0/webdav-0.1.0.zip",
-          "sha256": "33baf5700b57a74562ccea3da0c15f710fabbc4c8edce89adcb3041d7b15ff4f",
-          "size": 12369
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/webdav-v0.1.1/webdav-0.1.1.zip",
+          "sha256": "145ac3af995bac11bd10f21b05028dea119149157009268c40f69c8ce848d670",
+          "size": 13074
         },
         "darwin-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/webdav-v0.1.0/webdav-0.1.0.zip",
-          "sha256": "33baf5700b57a74562ccea3da0c15f710fabbc4c8edce89adcb3041d7b15ff4f",
-          "size": 12369
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/webdav-v0.1.1/webdav-0.1.1.zip",
+          "sha256": "145ac3af995bac11bd10f21b05028dea119149157009268c40f69c8ce848d670",
+          "size": 13074
         },
         "linux-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/webdav-v0.1.0/webdav-0.1.0.zip",
-          "sha256": "33baf5700b57a74562ccea3da0c15f710fabbc4c8edce89adcb3041d7b15ff4f",
-          "size": 12369
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/webdav-v0.1.1/webdav-0.1.1.zip",
+          "sha256": "145ac3af995bac11bd10f21b05028dea119149157009268c40f69c8ce848d670",
+          "size": 13074
         },
         "linux-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/webdav-v0.1.0/webdav-0.1.0.zip",
-          "sha256": "33baf5700b57a74562ccea3da0c15f710fabbc4c8edce89adcb3041d7b15ff4f",
-          "size": 12369
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/webdav-v0.1.1/webdav-0.1.1.zip",
+          "sha256": "145ac3af995bac11bd10f21b05028dea119149157009268c40f69c8ce848d670",
+          "size": 13074
         }
       }
     },
@@ -205,9 +221,9 @@
         "en": "Extract the JPEG preview already embedded in Hasselblad 3FR files; not a RAW developer."
       },
       "author": "MO Gallery",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "coreApiVersion": "1",
-      "minDesktopVersion": "0.8.6",
+      "minDesktopVersion": "0.9.11",
       "category": [
         "image",
         "format"
@@ -225,29 +241,29 @@
       "repository": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/hasselblad-3fr",
       "platforms": {
         "windows-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/hasselblad-3fr-v0.1.0/hasselblad-3fr-0.1.0.zip",
-          "sha256": "665f951bdf6ad2875fe65272b2117ee5e0586db8064e11881f1b9f9b4bff3fa7",
-          "size": 6032
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/hasselblad-3fr-v0.1.1/hasselblad-3fr-0.1.1.zip",
+          "sha256": "d74ec70a2e1c95c6b56fa5f3bebd95e763333508f83b322fdd41c9a3b343d65d",
+          "size": 6152
         },
         "darwin-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/hasselblad-3fr-v0.1.0/hasselblad-3fr-0.1.0.zip",
-          "sha256": "665f951bdf6ad2875fe65272b2117ee5e0586db8064e11881f1b9f9b4bff3fa7",
-          "size": 6032
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/hasselblad-3fr-v0.1.1/hasselblad-3fr-0.1.1.zip",
+          "sha256": "d74ec70a2e1c95c6b56fa5f3bebd95e763333508f83b322fdd41c9a3b343d65d",
+          "size": 6152
         },
         "darwin-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/hasselblad-3fr-v0.1.0/hasselblad-3fr-0.1.0.zip",
-          "sha256": "665f951bdf6ad2875fe65272b2117ee5e0586db8064e11881f1b9f9b4bff3fa7",
-          "size": 6032
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/hasselblad-3fr-v0.1.1/hasselblad-3fr-0.1.1.zip",
+          "sha256": "d74ec70a2e1c95c6b56fa5f3bebd95e763333508f83b322fdd41c9a3b343d65d",
+          "size": 6152
         },
         "linux-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/hasselblad-3fr-v0.1.0/hasselblad-3fr-0.1.0.zip",
-          "sha256": "665f951bdf6ad2875fe65272b2117ee5e0586db8064e11881f1b9f9b4bff3fa7",
-          "size": 6032
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/hasselblad-3fr-v0.1.1/hasselblad-3fr-0.1.1.zip",
+          "sha256": "d74ec70a2e1c95c6b56fa5f3bebd95e763333508f83b322fdd41c9a3b343d65d",
+          "size": 6152
         },
         "linux-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/hasselblad-3fr-v0.1.0/hasselblad-3fr-0.1.0.zip",
-          "sha256": "665f951bdf6ad2875fe65272b2117ee5e0586db8064e11881f1b9f9b4bff3fa7",
-          "size": 6032
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/hasselblad-3fr-v0.1.1/hasselblad-3fr-0.1.1.zip",
+          "sha256": "d74ec70a2e1c95c6b56fa5f3bebd95e763333508f83b322fdd41c9a3b343d65d",
+          "size": 6152
         }
       }
     },
@@ -262,8 +278,9 @@
         "en": "Detect and recognise faces in the local library: YuNet finds faces with five key points, SFace extracts 128-d features. Everything runs on this machine."
       },
       "author": "MO Gallery",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "coreApiVersion": "1",
+      "minDesktopVersion": "0.9.11",
       "category": "library",
       "contributions": [
         {
@@ -279,34 +296,33 @@
       "permissions": [
         "addons:onnx"
       ],
-      "minDesktopVersion": "0.8.6",
       "homepage": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/faces",
       "repository": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/faces",
       "platforms": {
         "windows-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/faces-v0.1.0/faces-0.1.0.zip",
-          "sha256": "d04110e83c83c151a066e13d60bbff5d34ea5e70977a2798b9fae2e69960adcc",
-          "size": 26934
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/faces-v0.2.0/faces-0.2.0.zip",
+          "sha256": "fe6ede1494b8d27d95606c42423bb285b20c942d9a8e0d22e34aa281b49cfe2d",
+          "size": 30870
         },
         "darwin-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/faces-v0.1.0/faces-0.1.0.zip",
-          "sha256": "d04110e83c83c151a066e13d60bbff5d34ea5e70977a2798b9fae2e69960adcc",
-          "size": 26934
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/faces-v0.2.0/faces-0.2.0.zip",
+          "sha256": "fe6ede1494b8d27d95606c42423bb285b20c942d9a8e0d22e34aa281b49cfe2d",
+          "size": 30870
         },
         "darwin-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/faces-v0.1.0/faces-0.1.0.zip",
-          "sha256": "d04110e83c83c151a066e13d60bbff5d34ea5e70977a2798b9fae2e69960adcc",
-          "size": 26934
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/faces-v0.2.0/faces-0.2.0.zip",
+          "sha256": "fe6ede1494b8d27d95606c42423bb285b20c942d9a8e0d22e34aa281b49cfe2d",
+          "size": 30870
         },
         "linux-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/faces-v0.1.0/faces-0.1.0.zip",
-          "sha256": "d04110e83c83c151a066e13d60bbff5d34ea5e70977a2798b9fae2e69960adcc",
-          "size": 26934
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/faces-v0.2.0/faces-0.2.0.zip",
+          "sha256": "fe6ede1494b8d27d95606c42423bb285b20c942d9a8e0d22e34aa281b49cfe2d",
+          "size": 30870
         },
         "linux-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/faces-v0.1.0/faces-0.1.0.zip",
-          "sha256": "d04110e83c83c151a066e13d60bbff5d34ea5e70977a2798b9fae2e69960adcc",
-          "size": 26934
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/faces-v0.2.0/faces-0.2.0.zip",
+          "sha256": "fe6ede1494b8d27d95606c42423bb285b20c942d9a8e0d22e34aa281b49cfe2d",
+          "size": 30870
         }
       }
     },
@@ -321,9 +337,9 @@
         "en": "Upload photos to Tencent Cloud Object Storage (COS), with public or signed URLs, custom CDN domains and private endpoints."
       },
       "author": "MO Gallery",
-      "version": "0.1.0-beta.1",
+      "version": "0.1.0-beta.2",
       "coreApiVersion": "1",
-      "minDesktopVersion": "0.8.6",
+      "minDesktopVersion": "0.9.11",
       "category": "storage",
       "contributions": [
         {
@@ -342,6 +358,13 @@
             "checksum",
             "idempotency"
           ]
+        },
+        {
+          "domain": "ui",
+          "apiVersion": "1",
+          "capabilities": [
+            "ui.config"
+          ]
         }
       ],
       "permissions": [
@@ -351,29 +374,29 @@
       "repository": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/tencent-cos",
       "platforms": {
         "windows-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/tencent-cos-v0.1.0-beta.1/tencent-cos-0.1.0-beta.1.zip",
-          "sha256": "4ea2b996797bbae2025c9f9f40b9f313dbddf205de5d48e7c33c1a24d9f39ce9",
-          "size": 332839
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/tencent-cos-v0.1.0-beta.2/tencent-cos-0.1.0-beta.2.zip",
+          "sha256": "8f15092da5d324dd0ebee5f2b7c5fe3c720143140ac980358a9d1ff7d735ba35",
+          "size": 323308
         },
         "darwin-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/tencent-cos-v0.1.0-beta.1/tencent-cos-0.1.0-beta.1.zip",
-          "sha256": "4ea2b996797bbae2025c9f9f40b9f313dbddf205de5d48e7c33c1a24d9f39ce9",
-          "size": 332839
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/tencent-cos-v0.1.0-beta.2/tencent-cos-0.1.0-beta.2.zip",
+          "sha256": "8f15092da5d324dd0ebee5f2b7c5fe3c720143140ac980358a9d1ff7d735ba35",
+          "size": 323308
         },
         "darwin-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/tencent-cos-v0.1.0-beta.1/tencent-cos-0.1.0-beta.1.zip",
-          "sha256": "4ea2b996797bbae2025c9f9f40b9f313dbddf205de5d48e7c33c1a24d9f39ce9",
-          "size": 332839
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/tencent-cos-v0.1.0-beta.2/tencent-cos-0.1.0-beta.2.zip",
+          "sha256": "8f15092da5d324dd0ebee5f2b7c5fe3c720143140ac980358a9d1ff7d735ba35",
+          "size": 323308
         },
         "linux-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/tencent-cos-v0.1.0-beta.1/tencent-cos-0.1.0-beta.1.zip",
-          "sha256": "4ea2b996797bbae2025c9f9f40b9f313dbddf205de5d48e7c33c1a24d9f39ce9",
-          "size": 332839
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/tencent-cos-v0.1.0-beta.2/tencent-cos-0.1.0-beta.2.zip",
+          "sha256": "8f15092da5d324dd0ebee5f2b7c5fe3c720143140ac980358a9d1ff7d735ba35",
+          "size": 323308
         },
         "linux-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/tencent-cos-v0.1.0-beta.1/tencent-cos-0.1.0-beta.1.zip",
-          "sha256": "4ea2b996797bbae2025c9f9f40b9f313dbddf205de5d48e7c33c1a24d9f39ce9",
-          "size": 332839
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/tencent-cos-v0.1.0-beta.2/tencent-cos-0.1.0-beta.2.zip",
+          "sha256": "8f15092da5d324dd0ebee5f2b7c5fe3c720143140ac980358a9d1ff7d735ba35",
+          "size": 323308
         }
       }
     },
@@ -388,9 +411,9 @@
         "en": "Upload photos to Alibaba Cloud Object Storage (OSS), with public or signed URLs, custom domains and private-cloud endpoints."
       },
       "author": "MO Gallery",
-      "version": "0.1.0-beta.1",
+      "version": "0.1.0-beta.2",
       "coreApiVersion": "1",
-      "minDesktopVersion": "0.8.6",
+      "minDesktopVersion": "0.9.11",
       "category": "storage",
       "contributions": [
         {
@@ -409,6 +432,13 @@
             "checksum",
             "idempotency"
           ]
+        },
+        {
+          "domain": "ui",
+          "apiVersion": "1",
+          "capabilities": [
+            "ui.config"
+          ]
         }
       ],
       "permissions": [
@@ -418,29 +448,192 @@
       "repository": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/aliyun-oss",
       "platforms": {
         "windows-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/aliyun-oss-v0.1.0-beta.1/aliyun-oss-0.1.0-beta.1.zip",
-          "sha256": "14ed02a43558c94f963279f9fefcdcc1f2246330ebb3c4b1828b0ba183617e73",
-          "size": 411152
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/aliyun-oss-v0.1.0-beta.2/aliyun-oss-0.1.0-beta.2.zip",
+          "sha256": "82689e32583dff2ec52743bd6946275cbc7c4e6b8d0e3dc5340b4f71bab0dffc",
+          "size": 411889
         },
         "darwin-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/aliyun-oss-v0.1.0-beta.1/aliyun-oss-0.1.0-beta.1.zip",
-          "sha256": "14ed02a43558c94f963279f9fefcdcc1f2246330ebb3c4b1828b0ba183617e73",
-          "size": 411152
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/aliyun-oss-v0.1.0-beta.2/aliyun-oss-0.1.0-beta.2.zip",
+          "sha256": "82689e32583dff2ec52743bd6946275cbc7c4e6b8d0e3dc5340b4f71bab0dffc",
+          "size": 411889
         },
         "darwin-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/aliyun-oss-v0.1.0-beta.1/aliyun-oss-0.1.0-beta.1.zip",
-          "sha256": "14ed02a43558c94f963279f9fefcdcc1f2246330ebb3c4b1828b0ba183617e73",
-          "size": 411152
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/aliyun-oss-v0.1.0-beta.2/aliyun-oss-0.1.0-beta.2.zip",
+          "sha256": "82689e32583dff2ec52743bd6946275cbc7c4e6b8d0e3dc5340b4f71bab0dffc",
+          "size": 411889
         },
         "linux-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/aliyun-oss-v0.1.0-beta.1/aliyun-oss-0.1.0-beta.1.zip",
-          "sha256": "14ed02a43558c94f963279f9fefcdcc1f2246330ebb3c4b1828b0ba183617e73",
-          "size": 411152
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/aliyun-oss-v0.1.0-beta.2/aliyun-oss-0.1.0-beta.2.zip",
+          "sha256": "82689e32583dff2ec52743bd6946275cbc7c4e6b8d0e3dc5340b4f71bab0dffc",
+          "size": 411889
         },
         "linux-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/aliyun-oss-v0.1.0-beta.1/aliyun-oss-0.1.0-beta.1.zip",
-          "sha256": "14ed02a43558c94f963279f9fefcdcc1f2246330ebb3c4b1828b0ba183617e73",
-          "size": 411152
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/aliyun-oss-v0.1.0-beta.2/aliyun-oss-0.1.0-beta.2.zip",
+          "sha256": "82689e32583dff2ec52743bd6946275cbc7c4e6b8d0e3dc5340b4f71bab0dffc",
+          "size": 411889
+        }
+      }
+    },
+    {
+      "id": "csv-preview",
+      "name": {
+        "zh": "CSV / TSV 表格",
+        "en": "CSV & TSV table"
+      },
+      "description": {
+        "zh": "只读表格查看器：可选编码与分隔符、开关表头、搜索、按列排序、分页，并能复制单元格原文。",
+        "en": "Read-only table viewer with encoding and delimiter selection, header toggle, search, column sorting, pagination and exact cell copy."
+      },
+      "author": "MO Gallery",
+      "version": "0.1.0",
+      "coreApiVersion": "1",
+      "minDesktopVersion": "0.9.11",
+      "category": "format",
+      "contributions": [
+        {
+          "domain": "file-preview",
+          "apiVersion": "1",
+          "capabilities": [
+            "preview"
+          ]
+        }
+      ],
+      "homepage": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/csv-preview",
+      "repository": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/csv-preview",
+      "platforms": {
+        "windows-amd64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.0/csv-preview-0.1.0.zip",
+          "sha256": "d57f8743f3b06ba772e600cc804b4adf50b38ed32e87e1d8859cdb9224fd1366",
+          "size": 151784
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.0/csv-preview-0.1.0.zip",
+          "sha256": "d57f8743f3b06ba772e600cc804b4adf50b38ed32e87e1d8859cdb9224fd1366",
+          "size": 151784
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.0/csv-preview-0.1.0.zip",
+          "sha256": "d57f8743f3b06ba772e600cc804b4adf50b38ed32e87e1d8859cdb9224fd1366",
+          "size": 151784
+        },
+        "linux-amd64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.0/csv-preview-0.1.0.zip",
+          "sha256": "d57f8743f3b06ba772e600cc804b4adf50b38ed32e87e1d8859cdb9224fd1366",
+          "size": 151784
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.0/csv-preview-0.1.0.zip",
+          "sha256": "d57f8743f3b06ba772e600cc804b4adf50b38ed32e87e1d8859cdb9224fd1366",
+          "size": 151784
+        }
+      }
+    },
+    {
+      "id": "text-preview",
+      "name": {
+        "zh": "文本 / Markdown",
+        "en": "Text & Markdown"
+      },
+      "description": {
+        "zh": "只读文本与 Markdown 预览：可显式选择编码，支持搜索、自动换行与阅读/源码切换。",
+        "en": "Read-only text and Markdown previews with explicit encoding selection, search, line wrapping and reading/source toggle."
+      },
+      "author": "MO Gallery",
+      "version": "0.1.0",
+      "coreApiVersion": "1",
+      "minDesktopVersion": "0.9.11",
+      "category": "format",
+      "contributions": [
+        {
+          "domain": "file-preview",
+          "apiVersion": "1",
+          "capabilities": [
+            "preview"
+          ]
+        }
+      ],
+      "homepage": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/text-preview",
+      "repository": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/text-preview",
+      "platforms": {
+        "windows-amd64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/text-preview-v0.1.0/text-preview-0.1.0.zip",
+          "sha256": "1a3138c0f91f44537f6f2a1119d9a7d59154967785eed3f9096b37e664772eed",
+          "size": 189292
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/text-preview-v0.1.0/text-preview-0.1.0.zip",
+          "sha256": "1a3138c0f91f44537f6f2a1119d9a7d59154967785eed3f9096b37e664772eed",
+          "size": 189292
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/text-preview-v0.1.0/text-preview-0.1.0.zip",
+          "sha256": "1a3138c0f91f44537f6f2a1119d9a7d59154967785eed3f9096b37e664772eed",
+          "size": 189292
+        },
+        "linux-amd64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/text-preview-v0.1.0/text-preview-0.1.0.zip",
+          "sha256": "1a3138c0f91f44537f6f2a1119d9a7d59154967785eed3f9096b37e664772eed",
+          "size": 189292
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/text-preview-v0.1.0/text-preview-0.1.0.zip",
+          "sha256": "1a3138c0f91f44537f6f2a1119d9a7d59154967785eed3f9096b37e664772eed",
+          "size": 189292
+        }
+      }
+    },
+    {
+      "id": "image-similarity",
+      "name": {
+        "zh": "图片相似度",
+        "en": "Image similarity"
+      },
+      "description": {
+        "zh": "本机感知哈希比对，直接比较图片本身；候选结果由你人工确认，哈希相同并不等于重复。",
+        "en": "Local perceptual comparison of images. Review the candidates yourself; equal hashes do not prove duplicates."
+      },
+      "author": "MO Gallery",
+      "version": "0.8.3",
+      "coreApiVersion": "1",
+      "minDesktopVersion": "0.9.11",
+      "category": "library",
+      "contributions": [
+        {
+          "domain": "library",
+          "apiVersion": "1",
+          "capabilities": [
+            "library.getCommands",
+            "library.run"
+          ]
+        }
+      ],
+      "homepage": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/image-similarity",
+      "repository": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/image-similarity",
+      "platforms": {
+        "windows-amd64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/image-similarity-v0.8.3/image-similarity-0.8.3.zip",
+          "sha256": "f7fe515147b75586775662863281f119f1c2b0d8bfdfd94f3a54b5154bfc1059",
+          "size": 6001
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/image-similarity-v0.8.3/image-similarity-0.8.3.zip",
+          "sha256": "f7fe515147b75586775662863281f119f1c2b0d8bfdfd94f3a54b5154bfc1059",
+          "size": 6001
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/image-similarity-v0.8.3/image-similarity-0.8.3.zip",
+          "sha256": "f7fe515147b75586775662863281f119f1c2b0d8bfdfd94f3a54b5154bfc1059",
+          "size": 6001
+        },
+        "linux-amd64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/image-similarity-v0.8.3/image-similarity-0.8.3.zip",
+          "sha256": "f7fe515147b75586775662863281f119f1c2b0d8bfdfd94f3a54b5154bfc1059",
+          "size": 6001
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/image-similarity-v0.8.3/image-similarity-0.8.3.zip",
+          "sha256": "f7fe515147b75586775662863281f119f1c2b0d8bfdfd94f3a54b5154bfc1059",
+          "size": 6001
         }
       }
     }

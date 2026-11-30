@@ -1,6 +1,6 @@
 {
   "name": "@mo-gallery/desktop-plugin-hasselblad-3fr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },

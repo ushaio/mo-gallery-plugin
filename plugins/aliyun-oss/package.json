@@ -1,6 +1,6 @@
 {
   "name": "@mo-gallery/desktop-plugin-aliyun-oss",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "private": true,
   "description": "Alibaba Cloud Object Storage Service (OSS) Desktop storage plugin.",
   "type": "module",

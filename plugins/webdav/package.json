@@ -1,6 +1,6 @@
 {
   "name": "@mo-gallery/desktop-plugin-webdav",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Generic WebDAV Desktop storage plugin (fnOS, Nextcloud, 坚果云 and other WebDAV servers).",
   "type": "module",
