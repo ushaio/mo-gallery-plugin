@@ -40,6 +40,8 @@ import {
 import { FACE_CHANNEL_COUNT, FACE_MAX_EDGE, parseFaceRaster } from './face.mjs'
 import { inspectModels, modelSpecs, verifiedModelCount } from './models.mjs'
 import { createFaceEngine } from './engine.mjs'
+import { ANIMAL_ENGINE, ANIMAL_MODEL_SPECS } from './animal-models.mjs'
+import { createAnimalEngine } from './animal-engine.mjs'
 
 /** 模型声明协议版本：宿主 FacesProtocol 必须等于它。 */
 export const FACES_PROTOCOL = 1
@@ -55,6 +57,8 @@ export const METHODS = Object.freeze([
   'faces.health',
   'face.detect',
   'face.embed',
+  'animals.getModelSpecs',
+  'animals.analyze',
 ])
 
 const PACKAGE_ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
@@ -159,6 +163,7 @@ export function createFacesPlugin({
   manifestValue = readManifest(),
   modelsDirectory = (process.env.MO_GALLERY_FACE_MODELS ?? '').trim(),
   engine = null,
+  animalEngine = null,
   log = () => {},
 } = {}) {
   if (typeof write !== 'function') throw new TypeError('write is required')
@@ -166,6 +171,7 @@ export function createFacesPlugin({
   let queue = Promise.resolve()
   const inflight = new Set()
   let faceEngine = engine
+  let activeAnimalEngine = animalEngine
   let pendingClose = null
 
   function engineInstance() {
@@ -224,6 +230,12 @@ export function createFacesPlugin({
     // 引擎错误必须变成 JSON-RPC error 而不是异常：宿主靠错误码区分「这张照片有问题」与
     // 「这台机器的人脸推理不可用」，被吞掉的异常会让它误判成进程级故障。
     try {
+      if (pending.method === 'animals.analyze') {
+        if (activeAnimalEngine === null) activeAnimalEngine = createAnimalEngine({ modelsDir: modelsDirectory })
+        const scoreThreshold = optionalNumber(pending.params.scoreThreshold, 'scoreThreshold', 0, 1)
+        reply(pending.rpcID, await activeAnimalEngine.analyze(raster, { scoreThreshold }))
+        return
+      }
       if (pending.method === 'face.detect') {
         const result = await engineInstance().detect(raster, detectionOptions(pending.params))
         reply(pending.rpcID, result)
@@ -302,6 +314,9 @@ export function createFacesPlugin({
       case 'faces.getModelSpecs':
         reply(request.id, { protocol: FACES_PROTOCOL, engine: ENGINE, models: modelSpecs() })
         return
+      case 'animals.getModelSpecs':
+        reply(request.id, { protocol: 1, engine: ANIMAL_ENGINE, models: modelSpecs(ANIMAL_MODEL_SPECS) })
+        return
       case 'faces.health':
         // health 不进推理队列：它只 stat 模型文件、读一个计数器，不碰 ONNX 会话。排在
         // detect 后面会让「索引正在跑」时设置页的健康检查顶到宿主的 10 s 超时。
@@ -314,6 +329,7 @@ export function createFacesPlugin({
         return
       case 'face.detect':
       case 'face.embed':
+      case 'animals.analyze':
         declare(request)
         return
       default:
@@ -376,7 +392,7 @@ export function createFacesPlugin({
     },
     /** 释放原生会话；幂等。 */
     async dispose() {
-      if (pendingClose === null) pendingClose = Promise.resolve(faceEngine === null ? null : faceEngine.dispose())
+      if (pendingClose === null) pendingClose = Promise.all([faceEngine?.dispose(), activeAnimalEngine?.dispose()])
       await pendingClose
     },
     /** 供测试直接注入替身引擎。 */

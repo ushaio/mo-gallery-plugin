@@ -1,5 +1,22 @@
 # Faces（`faces@1`）
 
+## 动物个体识别（0.2.0）
+
+新增猫与狗的本地个体识别；其他动物暂不支持。桌面端通过「特征识别 → 动物」按需下载模型，负责分组、人工纠正和取消。照片与特征不上传。
+
+`animals.getModelSpecs` 返回既有 protocol-1 模型声明；`animals.analyze` 接受和人脸检测相同的 RGB8 二进制帧，返回 `{width,height,animals:[{species,score,x,y,width,height,embedding}]}`。species 为 cat/dog，框使用输入图像素坐标，embedding 为有限、非零、归一化的 512 维向量。
+
+模型独立下载，总计 455,943,447 字节（约 435 MiB）：
+
+| 模型 | 用途 | 权重许可 | 固定版本 |
+|---|---|---|---|
+| [RF-DETR Nano](https://huggingface.co/open-noodle/rfdetr-nano) | 猫狗检测，COCO 类别 17/18 | Apache-2.0 | `1618db5f22919339f4347d436da8c43afaf91926` |
+| [pet-recognition-base](https://huggingface.co/open-noodle/pet-recognition-base) | 猫狗个体特征 | Apache-2.0 | `fa30eb7785ceb764d5c2840c4585fb89821be385` |
+
+检测使用 384×384 RGB 方形缩放和 ImageNet 归一化，输出类别 logits 经 sigmoid 处理，归一化 cx/cy/w/h 映射到输入图，不使用 NMS。识别使用动物框裁切后缩放至 224×224 和相同归一化。哈希与大小由真实下载文件重新计算核对；声明见 `src/animal-models.mjs`。
+
+真实推理验证使用 PyTorch Hub 公共狗照片和 Hugging Face 文档双猫照片：检测到一只狗与两只猫，512 维有限向量，狗图与左右翻转图余弦相似度 0.973，空白图无检测。这只验证接入正确性，不代表图库总体准确率。评估指标见上游模型卡。
+
 MO Gallery 资源库的人脸插件：**YuNet 检测 + SFace 特征**，全部在本机跑，不出网、不上传。
 
 插件只做算法。人物分组、人工改名/合并、墓碑、素材关联与全部界面都留在宿主
