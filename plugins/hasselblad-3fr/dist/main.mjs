@@ -1,4 +1,4 @@
-// node_modules/.pnpm/@mo-gallery+plugin-sdk@file_154b06f11f4df763df80af071fde2bb6/node_modules/@mo-gallery/plugin-sdk/src/errors.ts
+// node_modules/.pnpm/@mo-gallery+plugin-sdk@file_129c1abe42e4a7847f525545ef7caf2a/node_modules/@mo-gallery/plugin-sdk/src/errors.ts
 var ERROR_CODES = {
   INVALID_MANIFEST: "invalid_manifest",
   UNSUPPORTED_PLATFORM: "unsupported_platform",
@@ -26,7 +26,7 @@ function toPluginError(error, fallbackCode = "plugin_error") {
   return new PluginError(fallbackCode, String(error));
 }
 
-// node_modules/.pnpm/@mo-gallery+plugin-sdk@file_154b06f11f4df763df80af071fde2bb6/node_modules/@mo-gallery/plugin-sdk/src/transport.ts
+// node_modules/.pnpm/@mo-gallery+plugin-sdk@file_129c1abe42e4a7847f525545ef7caf2a/node_modules/@mo-gallery/plugin-sdk/src/transport.ts
 import { createInterface } from "node:readline";
 var JsonRpcStdioTransport = class {
   input;
@@ -156,7 +156,7 @@ var JsonRpcStdioTransport = class {
 // manifest.json
 var manifest_default = {
   id: "hasselblad-3fr",
-  version: "0.1.0",
+  version: "0.1.1",
   coreApiVersion: "1",
   name: "Hasselblad 3FR embedded preview",
   description: "Extracts contiguous embedded JPEG previews; not a RAW developer.",
