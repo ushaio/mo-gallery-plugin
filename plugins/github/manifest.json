@@ -5,6 +5,7 @@
   "apiVersion": "1",
   "type": "node",
   "runtime": "node22",
+  "icon": "assets/logo-white.png",
   "name": "GitHub 仓库",
   "description": "Upload photos to a GitHub repository (Contents API). Supports GitHub.com and GitHub Enterprise.",
   "entry": "dist/main.js",

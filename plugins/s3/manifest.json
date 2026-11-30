@@ -5,6 +5,7 @@
   "apiVersion": "1",
   "type": "node",
   "runtime": "node22",
+  "icon": "assets/logo-white.png",
   "name": "S3 Compatible / Cloudflare R2",
   "description": "Upload photos to AWS S3-compatible object storage and Cloudflare R2.",
   "entry": "dist/main.js",

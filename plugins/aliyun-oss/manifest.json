@@ -5,6 +5,7 @@
   "apiVersion": "1",
   "type": "node",
   "runtime": "node22",
+  "icon": "assets/logo-white.png",
   "name": "Alibaba Cloud OSS",
   "description": "Upload photos to Alibaba Cloud Object Storage Service (OSS).",
   "entry": "dist/main.js",

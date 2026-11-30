@@ -37,3 +37,7 @@ belongs in each plugin's own repository.
 
 - Use Conventional Commit prefixes such as `feat:`, `fix:`, `docs:`, and `chore:`.
 - Keep catalog updates focused and include test and asset verification results.
+- New official plugins ship a logo: follow `plugins/PLUGIN-LOGO-SPEC.md` (prompt template,
+  per-plugin subject list, alpha-box normalization to `assets/logo-white.png` +
+  `logo-ink.png`). Keep the visual language identical across plugins; do not invent a
+  new style per plugin.

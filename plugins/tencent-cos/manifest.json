@@ -5,6 +5,7 @@
   "apiVersion": "1",
   "type": "node",
   "runtime": "node22",
+  "icon": "assets/logo-white.png",
   "name": "Tencent Cloud COS",
   "description": "Upload photos to Tencent Cloud Object Storage (COS).",
   "entry": "dist/main.js",

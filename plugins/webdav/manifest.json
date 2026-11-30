@@ -5,6 +5,7 @@
   "apiVersion": "1",
   "type": "node",
   "runtime": "node22",
+  "icon": "assets/logo-white.png",
   "name": "WebDAV",
   "description": "Upload photos to any WebDAV server: fnOS (飞牛云), Nextcloud, 坚果云, Synology, Alist and more.",
   "entry": "dist/main.js",

@@ -2,6 +2,7 @@
   "id": "hasselblad-3fr",
   "version": "0.1.1",
   "coreApiVersion": "1",
+  "icon": "assets/logo-white.png",
   "name": "Hasselblad 3FR embedded preview",
   "description": "Extracts contiguous embedded JPEG previews; not a RAW developer.",
   "runtime": { "type": "node", "version": "node22", "entry": "dist/main.mjs" },
