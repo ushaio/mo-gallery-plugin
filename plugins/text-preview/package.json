@@ -1,0 +1,26 @@
+{
+  "name": "@mo-gallery/desktop-plugin-text-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@mo-gallery/plugin-sdk": "file:../../../emulsion/packages/plugin-sdk",
+    "lucide-react": "0.469.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "esbuild": "0.27.2",
+    "tailwindcss": "4.3.5"
+  }
+}

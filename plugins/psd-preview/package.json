@@ -1,0 +1,31 @@
+{
+  "name": "@mo-gallery/desktop-plugin-psd-preview",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@mo-gallery/plugin-sdk": "file:../../../emulsion/packages/plugin-sdk",
+    "ag-psd": "34.2.3",
+    "jpeg-js": "0.4.4",
+    "lucide-react": "0.469.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "0.27.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "csv-preview",
+  "version": "0.1.0",
+  "coreApiVersion": "1",
+  "icon": "assets/logo-white.png",
+  "name": "CSV & TSV",
+  "description": "Read-only table viewer with search, sorting, pagination and exact cell values.",
+  "runtime": { "type": "node", "version": "node22", "entry": "dist/main.mjs" },
+  "platforms": ["windows-amd64", "darwin-amd64", "darwin-arm64"],
+  "contributions": [{ "domain": "file-preview", "apiVersion": "1", "capabilities": ["preview"] }],
+  "permissions": [],
+  "ui": { "entry": "ui/index.html" }
+}
