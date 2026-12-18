@@ -174,7 +174,6 @@ function Viewer() {
     </section>}
     <footer className="flex shrink-0 flex-wrap items-center gap-2 border-t border-border px-4 py-2 text-xs text-muted-foreground">
       <span className="tabular-nums" role="status">{busy ? text('正在读取…', 'Reading…') : data && !error ? `${data.matchedRows.toLocaleString()} / ${data.totalRows.toLocaleString()} ${text('条记录', 'records')} · ${data.columns.length} ${text('列', 'columns')}` : ''}</span>
-      {!busy && <span className="text-muted-foreground/70">{text('Ctrl+F 搜索', 'Ctrl+F to search')}</span>}
       <div className="ml-auto flex flex-wrap items-center gap-2">
         {options && <>
           <Choice label={text('文本编码', 'Encoding')} value={options.encoding} onChange={encoding => update({ encoding, page: 0 })} choices={[
@@ -186,7 +185,7 @@ function Viewer() {
             { value: ';', label: text('分号 ;', 'Semicolon ;') }, { value: '|', label: text('竖线 |', 'Pipe |') },
           ]} />
           <Button variant={options.header ? 'secondary' : 'ghost'} size="sm" aria-pressed={options.header} onClick={() => update({ header: !options.header, page: 0, sort: null })}><Table2 />{text('首行作为表头', 'First row as header')}</Button>
-          <Button variant={wrap ? 'secondary' : 'ghost'} size="sm" aria-pressed={wrap} onClick={() => setWrap(value => !value)}><WrapText />{text('自动换行', 'Wrap')}</Button>
+          <Button variant={wrap ? 'secondary' : 'ghost'} size="icon-sm" aria-pressed={wrap} aria-label={text('自动换行', 'Wrap')} title={text('自动换行', 'Wrap')} onClick={() => setWrap(value => !value)}><WrapText /></Button>
           {options.sort && <Button variant="ghost" size="icon-sm" aria-label={text('恢复原顺序', 'Original order')} title={text('恢复原顺序', 'Original order')} onClick={() => update({ sort: null, page: 0 })}><ListRestart /></Button>}
           <Button variant="ghost" size="icon-sm" aria-label={text('重新读取文件', 'Reload file')} onClick={() => { setFetching(true); setRevision(value => value + 1) }}><RefreshCw /></Button>
           <span>{data && !busy ? `${data.encoding.toUpperCase()} · ` : ''}{text('只读', 'Read only')}</span>

@@ -55,6 +55,7 @@
 
 ### fix
 
+1. `csv-preview`：底部状态栏的「自动换行」按钮改为仅显示图标（`icon-sm`），文案移入 `aria-label` 与 `title`（悬浮提示），与「恢复原顺序 / 重新读取」等图标按钮对齐，省出状态栏宽度；同时移除状态栏里「Ctrl+F 搜索」提示文案。
 1. `psd-preview`：修复打开 PSD 后点击资源库其他区域又回到「正在解析 PSD…」的问题。宿主原先每次父组件重渲染都会新建 `shell` 对象并触发一次 `init`，插件把新 context 当成新文件重新解析；宿主侧改为只依赖真正会变的布尔量与文件字段，插件侧再把解析依赖收敛为「文件身份 + 手动重试」，主题切换或外壳按钮状态变化不再重读 PSD。
 
 1. **移除 `embedding`（语义检索）插件**：这个插件连同 `plugins/embedding/` 全部源码已经迁进桌面端本体（`emulsion-desktop-v3/runtime/inference/lib/embedding-*.mjs`，作为随包的内置 worker 由宿主直接起进程），所以市场索引里不再有它、本仓库也不再维护它——语义检索从此不需要安装任何插件，也就没有「装不上 / 忘了启用」这一层。随之收回的还有它占用的域契约：`addons:onnx` 的域白名单回到只有 `faces`（`scripts/validate-index.mjs` 的 `ONNX_ADDON_DOMAINS` + `CAPABILITIES.md` + `CONTRIBUTING.md`），宿主侧 `storage_plugins/capabilities.go` 同批把 `embeddingDomain` 与 `validateEmbeddingContribution` 一起删掉，两处仍须成对改动。已装过旧插件的用户不会残留坏状态：桌面端开库时会按自己的内置编码器重写一份向量空间，旧插件进程也不再被拉起。
