@@ -55,7 +55,6 @@
 
 ### fix
 
-1. `csv-preview`：底部状态栏的「自动换行」按钮改为仅显示图标（`icon-sm`），文案移入 `aria-label` 与 `title`（悬浮提示），与「恢复原顺序 / 重新读取」等图标按钮对齐，省出状态栏宽度；同时移除状态栏里「Ctrl+F 搜索」提示文案。
 1. `psd-preview`：修复打开 PSD 后点击资源库其他区域又回到「正在解析 PSD…」的问题。宿主原先每次父组件重渲染都会新建 `shell` 对象并触发一次 `init`，插件把新 context 当成新文件重新解析；宿主侧改为只依赖真正会变的布尔量与文件字段，插件侧再把解析依赖收敛为「文件身份 + 手动重试」，主题切换或外壳按钮状态变化不再重读 PSD。
 
 1. **移除 `embedding`（语义检索）插件**：这个插件连同 `plugins/embedding/` 全部源码已经迁进桌面端本体（`emulsion-desktop-v3/runtime/inference/lib/embedding-*.mjs`，作为随包的内置 worker 由宿主直接起进程），所以市场索引里不再有它、本仓库也不再维护它——语义检索从此不需要安装任何插件，也就没有「装不上 / 忘了启用」这一层。随之收回的还有它占用的域契约：`addons:onnx` 的域白名单回到只有 `faces`（`scripts/validate-index.mjs` 的 `ONNX_ADDON_DOMAINS` + `CAPABILITIES.md` + `CONTRIBUTING.md`），宿主侧 `storage_plugins/capabilities.go` 同批把 `embeddingDomain` 与 `validateEmbeddingContribution` 一起删掉，两处仍须成对改动。已装过旧插件的用户不会残留坏状态：桌面端开库时会按自己的内置编码器重写一份向量空间，旧插件进程也不再被拉起。
@@ -67,3 +66,13 @@
 6. `webdav`：修正 SDK 依赖路径（`emulsion-desktop` → `emulsion-desktop-v3`），与此前 `s3-compatible`、`hasselblad-3fr` 的同一处修正对齐。原路径指向工作区里已不存在的目录，`pnpm install` 之后 `@mo-gallery/plugin-sdk` 解析到的是安装时留下的旧快照（`.pnpm` 里那份缺 `library.ts` / `image-preview.ts`），`pnpm run typecheck` 会以两条 `TS2307: Cannot find module './library.js'` 失败，插件无法构建发布包；改路径后重新 `pnpm install` 即恢复正常（`@mo-gallery/plugin-sdk` 依赖 `emulsion-desktop-v3/packages/plugin-sdk`）。`plugins/github` 的 `package.json` 仍指向同一个不存在的目录，本次未动。
 
 7. **全部插件的 SDK 依赖改指新 Desktop 目录**（`plugins/{s3,webdav,aliyun-oss,tencent-cos,hasselblad-3fr,github}` 的 `package.json` 与 `pnpm-lock.yaml`）：Desktop 仓库已从 `emulsion-desktop-v3` 改名为 `emulsion`（Electron 外壳 + `backend-src/` Go 后端），`file:` 依赖、README 示例与 `CAPABILITIES.md` / `README.md` 里的宿主实现位置统一改到 `../../../emulsion/packages/plugin-sdk` 与 `emulsion/backend-src/storage_plugins/`；`faces` 的 parity 测试默认运行时目录与相关注释同步改为 `emulsion/backend-src/runtime/inference`。旧路径指向的工作区目录已不存在，不改会让 `pnpm install` 解析到安装时的旧快照、`typecheck` 失败。各插件目录需重新 `pnpm install` 让 lockfile 生效。
+
+## [csv-preview v0.1.1] - 2026-12-18
+
+### feat
+
+1. 暂无
+
+### fix
+
+1. `csv-preview`：底部状态栏的「自动换行」按钮改为仅显示图标（`icon-sm`），文案移入 `aria-label` 与 `title`（悬浮提示），与「恢复原顺序 / 重新读取」等图标按钮对齐，省出状态栏宽度；同时移除状态栏里「Ctrl+F 搜索」提示文案。

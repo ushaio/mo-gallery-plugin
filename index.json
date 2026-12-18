@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T09:22:59.053Z",
+  "updatedAt": "2026-12-18T03:09:18.456Z",
   "plugins": [
     {
       "id": "s3-compatible",
@@ -485,7 +485,7 @@
         "en": "Read-only table viewer with encoding and delimiter selection, header toggle, search, column sorting, pagination and exact cell copy."
       },
       "author": "MO Gallery",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "coreApiVersion": "1",
       "minDesktopVersion": "0.9.11",
       "category": "format",
@@ -502,29 +502,29 @@
       "repository": "https://github.com/ushaio/mo-gallery-plugin/tree/master/plugins/csv-preview",
       "platforms": {
         "windows-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.0/csv-preview-0.1.0.zip",
-          "sha256": "d57f8743f3b06ba772e600cc804b4adf50b38ed32e87e1d8859cdb9224fd1366",
-          "size": 151784
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.1/csv-preview-0.1.1.zip",
+          "sha256": "f652d67e7a5d524199cc53b234bc05aaf401d01cdff6b0c9b9c38100f522a5ad",
+          "size": 204258
         },
         "darwin-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.0/csv-preview-0.1.0.zip",
-          "sha256": "d57f8743f3b06ba772e600cc804b4adf50b38ed32e87e1d8859cdb9224fd1366",
-          "size": 151784
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.1/csv-preview-0.1.1.zip",
+          "sha256": "f652d67e7a5d524199cc53b234bc05aaf401d01cdff6b0c9b9c38100f522a5ad",
+          "size": 204258
         },
         "darwin-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.0/csv-preview-0.1.0.zip",
-          "sha256": "d57f8743f3b06ba772e600cc804b4adf50b38ed32e87e1d8859cdb9224fd1366",
-          "size": 151784
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.1/csv-preview-0.1.1.zip",
+          "sha256": "f652d67e7a5d524199cc53b234bc05aaf401d01cdff6b0c9b9c38100f522a5ad",
+          "size": 204258
         },
         "linux-amd64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.0/csv-preview-0.1.0.zip",
-          "sha256": "d57f8743f3b06ba772e600cc804b4adf50b38ed32e87e1d8859cdb9224fd1366",
-          "size": 151784
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.1/csv-preview-0.1.1.zip",
+          "sha256": "f652d67e7a5d524199cc53b234bc05aaf401d01cdff6b0c9b9c38100f522a5ad",
+          "size": 204258
         },
         "linux-arm64": {
-          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.0/csv-preview-0.1.0.zip",
-          "sha256": "d57f8743f3b06ba772e600cc804b4adf50b38ed32e87e1d8859cdb9224fd1366",
-          "size": 151784
+          "url": "https://github.com/ushaio/mo-gallery-plugin/releases/download/csv-preview-v0.1.1/csv-preview-0.1.1.zip",
+          "sha256": "f652d67e7a5d524199cc53b234bc05aaf401d01cdff6b0c9b9c38100f522a5ad",
+          "size": 204258
         }
       }
     },
